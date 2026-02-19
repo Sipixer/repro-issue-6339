@@ -1,5 +1,7 @@
 # Reproduction for TanStack Start issue #6339
 
+Issue: https://github.com/TanStack/router/issues/6339
+
 This project was created with:
 
 ```bash

@@ -4,18 +4,10 @@ const blocks = Array.from({ length: 140 }, (_, index) => index + 1);
 
 export function ExternalScrollableBlocks() {
   return (
-    <div style={{ display: "grid", gap: 12 }}>
-      <p style={{ marginTop: 0, marginBottom: 8 }}>
+    <div className="space-y-3">
+      <p className="text-sm text-slate-300">
         External component marker:
-        <code
-          style={{
-            marginLeft: 8,
-            padding: "2px 6px",
-            borderRadius: 4,
-            background: "#1f2937",
-            color: "#f9fafb",
-          }}
-        >
+        <code className="ml-2 rounded bg-slate-800 px-2 py-0.5 text-slate-100">
           {EXTERNAL_EDIT_ME}
         </code>
       </p>
@@ -23,16 +15,12 @@ export function ExternalScrollableBlocks() {
       {blocks.map((block) => (
         <section
           key={block}
-          style={{
-            border: "1px solid #374151",
-            borderRadius: 8,
-            padding: 16,
-            minHeight: 88,
-            background: "#0b0f14",
-          }}
+          className="rounded-lg border border-slate-800 bg-slate-900 px-4 py-3"
         >
-          <strong>Block #{block}</strong>
-          <p style={{ marginBottom: 0, color: "#d1d5db" }}>
+          <strong className="text-sm font-semibold text-slate-100">
+            Block #{block}
+          </strong>
+          <p className="mt-1 text-sm text-slate-300">
             This long list is only here so scrolling is required during HMR
             checks.
           </p>
