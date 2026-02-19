@@ -5,8 +5,6 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const EDIT_ME = "change this value and press Ctrl+S";
-
 function HomePage() {
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100">
@@ -20,13 +18,6 @@ function HomePage() {
             Route file:
             <code className="ml-2 rounded bg-slate-800 px-2 py-0.5 text-slate-100">
               src/routes/index.tsx
-            </code>
-          </p>
-
-          <p className="mt-2 text-sm text-slate-300">
-            Edit marker:
-            <code className="ml-2 rounded bg-slate-800 px-2 py-0.5 text-slate-100">
-              {EDIT_ME}
             </code>
           </p>
 

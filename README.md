@@ -9,8 +9,8 @@ pnpm create @tanstack/start@latest
 ```
 
 This repository reproduces the HMR regression on the root route:
-- editing `src/routes/index.tsx` (the file that defines `createFileRoute("/")`)
-- frequently triggers a full page reload
+- editing `src/routes/index.tsx` (the file that defines `createFileRoute("/")` or in any file with createFileRoute("/")) often triggers a hard reload instead of a soft HMR update
+- triggers a full page reload
 - scroll position is reset to top
 - on a dark page, a visible white flash happens during the hard reload
 
@@ -34,15 +34,15 @@ Open [http://localhost:3000](http://localhost:3000).
 
 1. Stay on branch `main`
 2. Scroll far down in the page
-3. Edit `src/routes/index.tsx` (line containing `EDIT_ME`) and press `Ctrl+S`
+3. Edit `src/routes/index.tsx` and save
 4. Repeat save a few times
 
 Actual on `main`: hard reload often happens, page goes back to top, and you can see a white flash.
 Expected: HMR soft update, no full reload, scroll position preserved.
 
 Control check:
-- Edit `src/components/ExternalScrollableBlocks.tsx` (line containing `EXTERNAL_EDIT_ME`) and save.
-- This external component update should behave like normal HMR (no hard reload).
+- Edit `src/components/ExternalScrollableBlocks.tsx` and save.
+- This external component update behave like normal HMR (no hard reload).
 
 ## Validation Steps (working branch)
 
